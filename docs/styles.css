@@ -259,4 +259,50 @@ input[type="date"] {
   font-size: 12px;  /* smaller size */
 }
 
+/* Message shown where the preview table and charts will appear, before any data is selected */
+.empty-state {
+  color: #5f6b76;
+  font-size: 14px;
+  text-align: center;
+  border: 1px dashed #e3e7eb;
+  border-radius: 8px;
+  padding: 20px 10px;
+  margin: 8px 0 16px;
+  background: #fff;
+}
+.empty-state[hidden] {
+  display: none;
+}
 
+
+
+/* Light animation: page content fades in once on load. Off when the
+   reader asks the system for reduced motion. */
+@keyframes od-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+#quarto-document-content > * {
+  animation: od-fade-in 0.35s ease-out both;
+}
+#quarto-document-content > *:nth-child(2) { animation-delay: 0.05s; }
+#quarto-document-content > *:nth-child(3) { animation-delay: 0.10s; }
+#quarto-document-content > *:nth-child(n+4) { animation-delay: 0.15s; }
+@media (prefers-reduced-motion: reduce) {
+  #quarto-document-content > * { animation: none; }
+}
+
+/* Suggested citations: all in one light box, so they are set apart from the text around them */
+.citation-box {
+  border: 1px solid #e3e7eb;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  background: #fff;
+}
+.citation-box p {
+  margin: 0;
+}
+.citation-box p + p {
+  margin-top: 10px;
+}
