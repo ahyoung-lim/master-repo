@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>OpenDengue gap-filled – OpenDengue</title>
+<title>OpenDengue gap-filled data – OpenDengue</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -75,7 +75,6 @@ ul.task-list li input[type="checkbox"] {
 mark.ver{background:#fff3b0;color:inherit;padding:0 1px;border-radius:2px}
 .ph{background:#fff3b0}
 a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
-.dropdown-item[href*="data_imputed"] .dropdown-text,.dropdown-item[href$="data.html"] .dropdown-text{background:#fff3b0;padding:0 2px;border-radius:2px}
 </style>
 </head>
 
@@ -110,11 +109,11 @@ a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
     <ul class="dropdown-menu" aria-labelledby="nav-menu-data">    
         <li>
     <a class="dropdown-item" href="./data.html">
- <span class="dropdown-text">Data only</span></a>
+ <span class="dropdown-text">Data (raw data)</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./data_imputed.html">
- <span class="dropdown-text">Imputed</span></a>
+ <span class="dropdown-text">Data (gap-filled)</span></a>
   </li>  
     </ul>
   </li>
@@ -151,7 +150,7 @@ a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#download-gap-filled-estimates-for-specific-countries-and-date-ranges" id="toc-download-gap-filled-estimates-for-specific-countries-and-date-ranges" class="nav-link active" data-scroll-target="#download-gap-filled-estimates-for-specific-countries-and-date-ranges">Download <mark class="ver">gap-filled estimates</mark> for specific countries and date ranges</a></li>
+  <li><a href="#download-gap-filled-data-for-specific-countries-and-date-ranges" id="toc-download-gap-filled-data-for-specific-countries-and-date-ranges" class="nav-link active" data-scroll-target="#download-gap-filled-data-for-specific-countries-and-date-ranges">Download gap-filled data for specific countries and date ranges</a></li>
   <li><a href="#download-global-data" id="toc-download-global-data" class="nav-link" data-scroll-target="#download-global-data">Download global data</a></li>
   <li><a href="#suggested-citation" id="toc-suggested-citation" class="nav-link" data-scroll-target="#suggested-citation">Suggested citation</a></li>
   <li><a href="#data-definitions" id="toc-data-definitions" class="nav-link" data-scroll-target="#data-definitions">Data definitions</a></li>
@@ -164,7 +163,7 @@ a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">OpenDengue <mark class="ver">gap-filled</mark></h1>
+<h1 class="title">OpenDengue gap-filled data</h1>
 </div>
 
 
@@ -204,6 +203,9 @@ a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
 /* page identity: a note box at the top and slate blue accents (buttons, section headings) */
 .gf-banner{background:var(--accent-soft);border:1px solid #c9d7e1;border-radius:8px;padding:12px 16px;margin:0 0 20px;color:#2e4f66;font-size:15px}
 .gf-banner a{color:var(--accent);font-weight:600}
+/* the two full-data download buttons sit on separate rows */
+#global-download-buttons a{display:block;width:fit-content}
+#global-download-buttons .btn{margin-top:8px}
 #quarto-document-content .btn,#global-download-buttons .btn{background-color:var(--accent)}
 #quarto-document-content .btn:hover,#global-download-buttons .btn:hover{background-color:var(--accent-dark)}
 #quarto-document-content h3{border-bottom:2px solid var(--accent);padding-bottom:4px}
@@ -212,10 +214,11 @@ a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-dt@1.13.8/css/jquery.dataTables.min.css">
 <div class="gf-banner">
-You are viewing <b>modelled <mark class="ver">gap-filled estimates</mark></b>. For reported data only, see <a href="data.html">Data only</a>.
+You are viewing the <b>gap-filled data</b>, which are modelled. For raw data, see <a href="data.html">Data (raw data)</a>.
 </div>
-<section id="download-gap-filled-estimates-for-specific-countries-and-date-ranges" class="level3 form-section">
-<h3 class="anchored" data-anchor-id="download-gap-filled-estimates-for-specific-countries-and-date-ranges">Download <mark class="ver">gap-filled estimates</mark> for specific countries and date ranges</h3>
+<p>The gap-filled data keep the reported monthly cases from the raw data and use models to estimate the missing months, with a 95% interval for each estimate. Together they give a complete monthly series for 143 countries from 1990 to 2024. Reported data are often missing for some months or years, or are only available as annual totals. We use a range of imputation and disaggregation models to fill these gaps.</p>
+<section id="download-gap-filled-data-for-specific-countries-and-date-ranges" class="level3 form-section">
+<h3 class="anchored" data-anchor-id="download-gap-filled-data-for-specific-countries-and-date-ranges">Download gap-filled data for specific countries and date ranges</h3>
 <div class="form-group">
 <p><label for="xRegion">Region</label> <select id="xRegion" class="form-control"><option value="" disabled="" selected="">Select</option></select></p>
 </div>
@@ -273,24 +276,21 @@ Loading data…
 </section>
 <section id="download-global-data" class="level3">
 <h3 class="anchored" data-anchor-id="download-global-data">Download global data</h3>
-<p>Download the full <mark class="ver">gap-filled data</mark> or visit the <a href="https://github.com/ahyoung-lim/OD_gap_filling_public">OpenDengue gap-filling repository</a>.</p>
+<p>Download the full gap-filled data or visit the <a href="https://github.com/ahyoung-lim/OD_gap_filling_public">OpenDengue gap-filling repository</a>.</p>
 <div id="global-download-buttons">
 <p><a href="https://raw.githubusercontent.com/ahyoung-lim/OD_gap_filling_public/main/runs/mi_full/mi50/opendengue_gap_filled_MI.csv"><button class="btn btn-info"><i class="fa fa-save"></i> Download monthly cases for all countries</button></a> <a href="https://raw.githubusercontent.com/ahyoung-lim/OD_gap_filling_public/main/runs/mi_full/descriptive_summary/country_year_totals_MI.csv"><button class="btn btn-info"><i class="fa fa-save"></i> Download yearly totals for all countries</button></a></p>
 </div>
 </section>
 <section id="suggested-citation" class="level3">
 <h3 class="anchored" data-anchor-id="suggested-citation">Suggested citation</h3>
-<p>The preferred citation for the OpenDengue <mark class="ver">gap-filled</mark> estimates is the citation of the associated <span class="ph">research paper (link to be added)</span>, the repository link to the version of the estimates used, and the paper of the OpenDengue database the estimates are built on:</p>
+<p>The preferred citation for the OpenDengue gap-filled data is the citation of the associated <span class="ph">research paper (link to be added)</span> in addition to the repository link to the version of the data used:</p>
 <div class="citation-box">
 <p>“<span class="ph">Authors. Title of the gap-filling paper. Journal. Year.</span>”</p>
-<p>“<span class="ph">Authors. OpenDengue <mark class="ver">gap-filled</mark> estimates. Version [1.0]. Repository; Year. Available from: DOI.</span>”</p>
-<p>“Clarke J, Lim A, Gupte P, Pigott DM, van Panhuis WG, Brady OJ. A global dataset of publicly available dengue case count data. Sci Data. 2024 Mar 14;11(1):296.”</p>
+<p>“<span class="ph">Authors. OpenDengue gap-filled data. Version [1.0]. Zenodo; Year. Available from: DOI.</span>”</p>
 </div>
 </section>
 <section id="data-definitions" class="level3">
 <h3 class="anchored" data-anchor-id="data-definitions">Data definitions</h3>
-<p>OpenDengue now has two versions of the data. The <strong><mark class="ver">data only</mark></strong> version is the existing OpenDengue release. It keeps strictly to the data types of the original OpenDengue analysis. The <strong><mark class="ver">imputed</mark></strong> version can include a wider range of evidence types and uses imputation models to fill gaps.</p>
-<p>The <mark class="ver">gap-filled dataset</mark> gives monthly national dengue case estimates for 143 countries from 1990 to 2024, with a 95% interval for each month. The monthly file (opendengue_gap_filled_MI.csv) has 60,060 rows. The annual totals file (country_year_totals_MI.csv) gives totals with 95% intervals for each country-year.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -340,7 +340,7 @@ Loading data…
 <li>Imputed and disaggregated months are model estimates, not reported counts. Use the 95% intervals with the point estimates, especially for countries and years with little reported data.</li>
 <li>For country-years with only an annual total, the split across months comes from the model, not from reported data. The annual total is kept.</li>
 <li>Assumed-zero months are set to zero by rule, not reported as zero. The true number of cases in these months may be small but above zero.</li>
-<li>The estimates are of reported dengue cases. As with the data only version, reported cases are likely to be a small subset of all dengue infections, and differences in surveillance and reporting between countries and over time remain in the estimates.</li>
+<li>The estimates are of reported dengue cases. As with the raw data, reported cases are likely to be a small subset of all dengue infections, and differences in surveillance and reporting between countries and over time remain in the estimates.</li>
 </ul>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
@@ -445,7 +445,7 @@ Loading data…
 
   function drawAll() { drawChart(); }
 
-  /* ---- download explorer (same steps as the Data only explorer) ---- */
+  /* ---- download explorer (same steps as the raw data explorer) ---- */
   const TYPE_OUT = {W: "imputed", M: "imputed", Y: "disaggregated", Z: "assumed_zero", "": "raw_reported"};
   const hasS2 = !!(window.jQuery && jQuery.fn.select2);
   function fillXCountries() {
