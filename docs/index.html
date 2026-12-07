@@ -178,7 +178,7 @@ mark.ver{background:#fff3b0;color:inherit;padding:0 1px;border-radius:2px}
 
 
 <div class="od-announce">
-<span class="od-new">New</span> OpenDengue V1.4 is now available, with <a href="data.html">raw data</a> up to 2025. We have also added a new type of data, <a href="data_imputed.html">gap-filled monthly estimates</a> for 143 countries between 1990 and 2024.
+<span class="od-new">New</span> OpenDengue V1.4 is now available, with <a href="data.html">raw data</a> up to 2025. We have also added new <a href="data_imputed.html">gap-filled data</a> for 143 countries between 1990 and 2024.
 </div>
 <div id="globalCoverageMap" style="width: 100%; height: 500px; margin-top: 10px; margin-bottom: 30px; background-color: transparent;">
 
@@ -439,21 +439,38 @@ const nameToIsoMap = {
 </script>
 <section id="access-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="access-the-data">Access the data</h2>
-<p>OpenDengue provides two types of data.</p>
-<ul>
-<li><strong><a href="data.html">Raw data</a></strong> are dengue case counts collected from publicly available sources and standardised, with no modelling.</li>
-<li><strong><a href="data_imputed.html">Gap-filled data</a></strong> are modelled estimates of dengue cases for every month in every country from 1990 to 2024, built from the raw data.</li>
-</ul>
+<p>OpenDengue provides two types of data:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>What it is</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><a href="data.html">Raw data</a></strong> (latest version; currently V1.4)</td>
+<td>Dengue case counts from publicly available sources, standardised with no modelling</td>
+<td>Values as reported and traceable to the source, weekly or sub-national data, or values for 2025 or before 1990</td>
+</tr>
+<tr class="even">
+<td><strong><a href="data_imputed.html">Gap-filled data</a></strong></td>
+<td>Reported monthly cases plus model estimates for the missing months, for 143 countries from 1990 to 2024</td>
+<td>A complete monthly series for each country with no missing data</td>
+</tr>
+</tbody>
+</table>
 <section id="suggested-citation" class="level3">
 <h3 class="anchored" data-anchor-id="suggested-citation">Suggested citation</h3>
 <p>Please cite the research paper and the repository version of the data you use.</p>
 <div class="citation-box">
 <p><strong>Raw data</strong></p>
-<p>“Clarke J, Lim A, Gupte P, Pigott DM, van Panhuis WG, Brady OJ. A global dataset of publicly available dengue case count data. Sci Data. 2024 Mar 14;11(1):296.”</p>
-<p>“Clarke J, Lim A, Gupte P, Pigott DM, van Panhuis WG, Brady OJ. OpenDengue: data from the OpenDengue database. Version [<mark class="ver">1.3.1</mark>]. figshare; <mark class="ver">2026</mark>. Available from: https://doi.org/10.6084/m9.figshare.24259573.”</p>
+<p>“Clarke J, Lim A, Gupte P, Pigott DM, van Panhuis WG, Brady OJ. <a href="https://doi.org/10.1038/s41597-024-03120-7">A global dataset of publicly available dengue case count data</a>. Sci Data. 2024 Mar 14;11(1):296.”</p>
+<p>“Clarke J, Lim A, Gupte P, Pigott DM, van Panhuis WG, Brady OJ. OpenDengue: data from the OpenDengue database. Version [<mark class="ver">1.3.1</mark>]. figshare; <mark class="ver">2026</mark>. Available from: <a href="https://doi.org/10.6084/m9.figshare.24259573" class="uri">https://doi.org/10.6084/m9.figshare.24259573</a>.”</p>
 <p><strong>Gap-filled data</strong></p>
 <p>“<span class="ph">Authors. Title of the gap-filling paper. Journal. Year.</span>”</p>
-<p>“Lim A, Joshi K, Lakshminarayanan P, Susong KM, Clarke J, Poongavanan J, Quandelacy T, Cousin E, Tegally H, Lim JT, Mosser J, Johansson M, Hay S, Brady O. Data and code for "Rapid global growth and intensification of dengue since 1990". Version [1.0.1]. Zenodo; 2026. Available from: https://doi.org/10.5281/zenodo.23973357.”</p>
+<p>“Lim A, Joshi K, Lakshminarayanan P, Susong KM, Clarke J, Poongavanan J, Quandelacy T, Cousin E, Tegally H, Lim JT, Mosser J, Johansson M, Hay S, Brady O. Data and code for "Rapid global growth and intensification of dengue since 1990". Version [1.0.1]. Zenodo; 2026. Available from: <a href="https://doi.org/10.5281/zenodo.23973357" class="uri">https://doi.org/10.5281/zenodo.23973357</a>.”</p>
 </div>
 </section>
 </section>
