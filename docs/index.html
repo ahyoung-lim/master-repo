@@ -731,7 +731,9 @@ const nameToIsoMap = {
     applyDim();
   }
 
+  // The tooltip lives directly under <body>, so no animated or transformed parent can shift its position
   const tip = $("covTip");
+  document.body.appendChild(tip);
   root.addEventListener("mouseover", e => {
     const c = e.target.closest("[data-tip]");
     root.querySelectorAll(".nm.hl[data-n]").forEach(x => x.classList.remove("hl"));
@@ -741,7 +743,12 @@ const nameToIsoMap = {
   });
   root.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
   root.addEventListener("mousemove", e => {
-    tip.style.left = Math.min(e.clientX + 14, innerWidth - 270) + "px"; tip.style.top = (e.clientY + 14) + "px";
+    // keep the whole tooltip on screen: flip to the left of / above the pointer near the right or bottom edge
+    const w = tip.offsetWidth, h = tip.offsetHeight, vw = document.documentElement.clientWidth, vh = innerHeight;
+    let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + w > vw - 8) x = Math.max(8, e.clientX - 14 - w);
+    if (y + h > vh - 8) y = Math.max(8, e.clientY - 14 - h);
+    tip.style.left = x + "px"; tip.style.top = y + "px";
   });
 
   function render() {
