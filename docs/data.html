@@ -76,7 +76,6 @@ ul.task-list li input[type="checkbox"] {
 <style>
 mark.ver{background:#fff3b0;color:inherit;padding:0 1px;border-radius:2px}
 .ph{background:#fff3b0}
-a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
 </style>
 </head>
 
@@ -152,7 +151,7 @@ a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#download-data-for-specific-countries-and-date-ranges" id="toc-download-data-for-specific-countries-and-date-ranges" class="nav-link active" data-scroll-target="#download-data-for-specific-countries-and-date-ranges">Download data for specific countries and date ranges</a></li>
+  <li><a href="#download-raw-data-for-specific-countries-and-date-ranges" id="toc-download-raw-data-for-specific-countries-and-date-ranges" class="nav-link active" data-scroll-target="#download-raw-data-for-specific-countries-and-date-ranges">Download raw data for specific countries and date ranges</a></li>
   <li><a href="#download-global-data" id="toc-download-global-data" class="nav-link" data-scroll-target="#download-global-data">Download global data</a></li>
   <li><a href="#suggested-citation" id="toc-suggested-citation" class="nav-link" data-scroll-target="#suggested-citation">Suggested citation</a></li>
   <li><a href="#data-definitions" id="toc-data-definitions" class="nav-link" data-scroll-target="#data-definitions">Data definitions</a></li>
@@ -182,8 +181,8 @@ a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
 </header>
 
 
-<section id="download-data-for-specific-countries-and-date-ranges" class="level3 form-section">
-<h3 class="anchored" data-anchor-id="download-data-for-specific-countries-and-date-ranges">Download data for specific countries and date ranges</h3>
+<section id="download-raw-data-for-specific-countries-and-date-ranges" class="level3 form-section">
+<h3 class="anchored" data-anchor-id="download-raw-data-for-specific-countries-and-date-ranges">Download raw data for specific countries and date ranges</h3>
 <div class="form-group">
 <p><label for="dataTypeSelect">Data Type</label> <select id="dataTypeSelect" class="form-control"> <option value="" disabled="" selected="">Select</option> <option value="National">National-level data</option> <option value="Temporal">Highest temporal resolution data</option> <option value="Spatial">Highest spatial resolution data</option> </select></p>
 </div>
@@ -200,7 +199,7 @@ a[href*="/data/releases/V1.3.1/"] button{box-shadow:0 0 0 4px #fff3b0}
 Preview Filtered Data
 </button>
 <button id="downloadBtn" class="btn btn-success mt-2">
-Download Filtered CSV
+<i class="fa fa-download"></i> Download Filtered CSV
 </button>
 </section>
 <div id="loadingIndicator" style="display: none; text-align: center; margin: 20px;">
@@ -269,17 +268,17 @@ Download the latest OpenDengue global national, highest temporal and highest spa
 <div class="cell">
 <div class="cell-output-display">
 <a href="https://github.com/OpenDengue/master-repo/raw/main/data/releases/V1.3.1/National_extract_V1_3_1.zip">
-<button class="btn btn-info"><i class="fa fa-save"></i> Download global national data</button>
+<button class="btn btn-info"><i class="fa fa-download"></i> Download global national data</button>
 </a>
 </div>
 <div class="cell-output-display">
 <a href="https://github.com/OpenDengue/master-repo/raw/main/data/releases/V1.3.1/Spatial_extract_V1_3_1.zip">
-<button class="btn btn-info"><i class="fa fa-save"></i> Download global highest spatial resolution data</button>
+<button class="btn btn-info"><i class="fa fa-download"></i> Download global highest spatial resolution data</button>
 </a>
 </div>
 <div class="cell-output-display">
 <a href="https://github.com/OpenDengue/master-repo/raw/main/data/releases/V1.3.1/Temporal_extract_V1_3_1.zip">
-<button class="btn btn-info"><i class="fa fa-save"></i> Download global highest temporal resolution data</button>
+<button class="btn btn-info"><i class="fa fa-download"></i> Download global highest temporal resolution data</button>
 </a>
 </div>
 </div>
