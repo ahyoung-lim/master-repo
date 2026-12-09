@@ -517,6 +517,12 @@ const nameToIsoMap = {
 #cov .lg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer;user-select:none;transition:opacity .2s}
 #cov .lg i{width:14px;height:14px;border-radius:3px;display:inline-block}
 #cov .lg.off{opacity:.35}
+#cov .lg.on{border-color:#1f2933;box-shadow:0 0 0 1px #1f2933;font-weight:700}
+/* when one level is picked in the legend, fade the rest further and show the two palest levels
+   (no data, and yearly or admin0) in a stronger shade so they stand out */
+#cov[data-only] .dim{opacity:.06}
+#cov[data-only="0"] .cell[data-l="0"],#cov[data-only="0"] .sbar span[data-l="0"]{background:#8a96a3 !important}
+#cov[data-only="1"] .cell[data-l="1"],#cov[data-only="1"] .sbar span[data-l="1"]{background:var(--hl1) !important}
 #cov .cov-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px}
 #cov .cov-card + .cov-card{margin-top:14px}
 #cov .cov-card h3{font:700 15px "Open Sans",sans-serif;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:baseline;color:#333}
@@ -534,7 +540,9 @@ const nameToIsoMap = {
 #cov .cell{margin:1px;border-radius:2px;transition:opacity .2s}
 #cov .cell:hover{box-shadow:inset 0 0 0 1.5px #1f2933}
 #cov .dim{opacity:.12}
-#cov .row-anim{animation:covFade .35s ease both}
+/* "backwards" so the row fade-in does not keep holding opacity at 1 after it ends:
+   holding it would cancel the faded look of cells hidden with the legend filter */
+#cov .row-anim{animation:covFade .35s ease backwards}
 @keyframes covFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 #cov .ctybar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
 #cov .ctybar input{flex:1;min-width:200px;font:14px "Open Sans",sans-serif;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
@@ -620,7 +628,7 @@ const nameToIsoMap = {
     const items = [{l: 0, n: "No data"}, ...L.levels.map((n, i) => ({l: i + 1, n}))];
     const el = $("covLegend");
     el.innerHTML = `<span>Best ${L.label} resolution:</span>` + items.map(it =>
-      `<span class="lg${st.hidden.has(it.l) ? " off" : ""}" data-l="${it.l}"><i style="background:${colorOf(it.l)}"></i>${it.n}</span>`).join("");
+      `<span class="lg${st.hidden.has(it.l) ? " off" : st.hidden.size ? " on" : ""}" data-l="${it.l}"><i style="background:${colorOf(it.l)}"></i>${it.n}</span>`).join("");
     el.onclick = e => {
       const b = e.target.closest(".lg"); if (!b) return;
       const l = +b.dataset.l;
@@ -631,6 +639,9 @@ const nameToIsoMap = {
   }
   function applyDim() {
     root.querySelectorAll(".cell[data-l], .sbar span[data-l]").forEach(c => c.classList.toggle("dim", st.hidden.has(+c.dataset.l)));
+    const shown = [0, 1, 2, 3].filter(l => !st.hidden.has(l));
+    if (st.hidden.size && shown.length === 1) root.dataset.only = shown[0]; else delete root.dataset.only;
+    root.style.setProperty("--hl1", st.res === "T" ? "#a6d6cd" : "#cbbdea");
   }
 
   // Summary of the chosen region. Countries and the weekly/monthly share use all years in the file;
@@ -718,7 +729,7 @@ const nameToIsoMap = {
       names.forEach((n, i) => {
         const d = Math.min(i * 15, 600);
         const c = [0, 0, 0, 0]; YEARS.forEach(y => c[lvlAt(n, y)]++);
-        const spans = [3, 2, 1].map(l => `<span data-l="${l}" style="width:${(100 * c[l] / YEARS.length).toFixed(2)}%;background:${colorOf(l)}"></span>`).join("");
+        const spans = [3, 2, 1, 0].map(l => `<span data-l="${l}" style="width:${(100 * c[l] / YEARS.length).toFixed(2)}%;background:${colorOf(l)}"></span>`).join("");
         const L = LV[st.res].levels;
         const tipTxt = `<b>${esc(n)}</b><br>${L[2]}: ${c[3]} yrs<br>${L[1]}: ${c[2]} yrs<br>${L[0]}: ${c[1]} yrs<br>No data: ${c[0]} yrs`;
         h += `<div class="brow row-anim" style="animation-delay:${d}ms">
